@@ -19,38 +19,46 @@
 
 ---
 
-## Interactive Tools / 交互式工具
+## Interactive Tools / 交互式工具（4）
 
 | Tool | Language | Link | What It Does |
 | :--- | :---: | :--- | :--- |
 | AI 订阅真实月度成本计算器 | zh-CN | [Open Tool](https://aisubguide.com/tools/ai-sub-cost-calculator/) | Compare US Apple Gift Card, virtual card, and direct top-up monthly costs with custom FX & fee inputs |
 | AI Subscription Real Monthly Cost Calculator | en | [Open Tool](https://aisubguide.com/en/tools/ai-sub-cost-calculator/) | Bilingual USD/CNY breakdown & direct top-up break-even calculator |
 | 30 秒开通前置自检工具 | zh-CN | [Open Tool](https://aisubguide.com/tools/eligibility-checker/) | 5-question checklist for unpaid invoices, active subscriptions, Google Play region locks, and Codex SMS limits |
+| 报错一键诊断器 | zh-CN | [Open Tool](https://aisubguide.com/tools/error-diagnostics/) | Instant client-side triage for 8 common ChatGPT, Gemini, and Codex payment/eligibility/SMS error strings |
 
 ---
 
-## Chinese Guides Directory / 中文指南目录 (`zh-CN`)
+## Chinese Guides Directory / 中文指南目录 (`zh-CN`, 13)
 
 | Topic | Guide URL | Key Takeaways |
 | :--- | :--- | :--- |
 | 四种主流开通方式全景横评 | [https://aisubguide.com/](https://aisubguide.com/) | US Apple Gift Card, international/virtual cards, shared seats, and direct-to-own-account top-ups compared |
+| 2026 通道存活状态看板 | [/guides/payment-channel-status-2026/](https://aisubguide.com/guides/payment-channel-status-2026/) | Live-style status overview of payment channels, discontinued virtual cards, and safe migration routes |
 | ChatGPT Plus / Pro 开通与直充避坑 | [/guides/chatgpt-plus-china/](https://aisubguide.com/guides/chatgpt-plus-china/) | Account preservation, active-subscription preconditions, and Go/Plus/Pro overview |
 | Google AI Pro / Ultra（Gemini）多区选型 | [/guides/gemini-pro-ultra/](https://aisubguide.com/guides/gemini-pro-ultra/) | Personal `@gmail.com` requirement, Google One conflict checks, regional notes |
 | Codex 首次登录 `+1` 接码与 `429` 排查 | [/guides/codex-sms-troubleshooting/](https://aisubguide.com/guides/codex-sms-troubleshooting/) | Why `+86` fails, strict one-number-per-account scope, TOTP 2FA binding, and `429` / capacity triage |
 | ChatGPT 付款失败 `Card Declined` 排查 | [/guides/chatgpt-card-declined-2026/](https://aisubguide.com/guides/chatgpt-card-declined-2026/) | Stripe 2-decline stop-loss rule, 6 error-string diagnoses, and working alternatives in 2026 |
+| WildCard / 野卡停服后替代续费方案 | [/guides/wildcard-shutdown-alternatives-2026/](https://aisubguide.com/guides/wildcard-shutdown-alternatives-2026/) | Checking pending invoices, canceling old auto-renewals, and migrating cleanly after virtual card shutdowns |
+| ChatGPT 免密 Session 原号直充安全性 | [/guides/chatgpt-session-topup-safety/](https://aisubguide.com/guides/chatgpt-session-topup-safety/) | Security boundaries, never-share red lines, offline TOTP 2FA prep, and post-activation verification |
 | Google Play 无法验证国家/地区报错排查 | [/guides/google-play-country-error-gemini/](https://aisubguide.com/guides/google-play-country-error-gemini/) | 4-layer region conflict matrix, 12-month Play country lock, and 6-step incognito cleanup |
+| Gemini 提示「此账号不符合资格」排查 | [/guides/gemini-account-not-eligible/](https://aisubguide.com/guides/gemini-account-not-eligible/) | Root causes across Workspace/age/region/Google One conflicts and step-by-step eligibility recovery |
 | ChatGPT Plus 续费失败与未支付账单处理 | [/guides/chatgpt-unpaid-invoice-renew/](https://aisubguide.com/guides/chatgpt-unpaid-invoice-renew/) | How to clear Unpaid Invoices across Stripe, Apple App Store, and Google Play before switching routes |
 | ChatGPT Go (`$8`) vs Plus (`$20`) vs Pro (`$200`) | [/guides/chatgpt-go-vs-plus-vs-pro/](https://aisubguide.com/guides/chatgpt-go-vs-plus-vs-pro/) | Workload-based tier comparison across light Q&A, solo dev, and concurrent Codex usage |
+| ChatGPT Plus vs Gemini Pro 对比选型 | [/guides/chatgpt-plus-vs-gemini-pro/](https://aisubguide.com/guides/chatgpt-plus-vs-gemini-pro/) | Side-by-side comparison of ChatGPT Plus (`$20`) and Google AI Pro (Gemini) by workflow and ecosystem |
 
 ---
 
-## English Guides Directory (`en`)
+## English Guides Directory (`en`, 5)
 
 | Topic | Guide URL | Key Takeaways |
 | :--- | :--- | :--- |
 | China Subscription Overview (2026) | [https://aisubguide.com/en/](https://aisubguide.com/en/) | Side-by-side comparison of 4 payment routes for ChatGPT, Google AI (Gemini), and Codex |
 | OpenAI Codex First-Login US `+1` SMS Guide | [/en/codex-sms-guide/](https://aisubguide.com/en/codex-sms-guide/) | First-login SMS boundaries, immediate TOTP 2FA setup, and rate-limit troubleshooting |
 | ChatGPT Card Declined in China (2026) | [/en/chatgpt-card-declined-china/](https://aisubguide.com/en/chatgpt-card-declined-china/) | Stripe Radar 2-attempt rule, error triage, and reliable post-virtual-card alternatives |
+| WildCard Shutdown Alternatives (2026) | [/en/wildcard-alternatives-chatgpt-china/](https://aisubguide.com/en/wildcard-alternatives-chatgpt-china/) | Invoice checks, canceling legacy renewals, and safe migration options after WildCard shutdown |
+| Fix Gemini "This Account Isn't Eligible" (2026) | [/en/gemini-account-not-eligible/](https://aisubguide.com/en/gemini-account-not-eligible/) | Resolving account type, age, region, and Google One eligibility conflicts for Google AI Pro |
 
 ---
 
@@ -60,3 +68,9 @@
 - **RSS 2.0 Feed**: https://aisubguide.com/feed.xml
 - **Sitemap**: https://aisubguide.com/sitemap.xml
 - Each HTML guide also publishes a clean Markdown mirror (e.g., `https://aisubguide.com/index.md`, `https://aisubguide.com/en/index.md`).
+
+---
+
+## Suggested Repository Setup
+
+Create a clean personal public GitHub repository (for example, `ai-subscription-guide-cn`), commit this file as `README.md`, and optionally add repository topics such as `chatgpt`, `gemini`, `openai-codex`, `subscription-guide`, and `troubleshooting`.
