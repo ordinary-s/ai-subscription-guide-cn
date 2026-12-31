@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "source": "https://aisubguide.com/",
+  "license": "CC-BY-4.0",
+  "updatedAt": "2026-12-29",
+  "plans": [
+    {
+      "id": "chatgpt-go",
+      "labelZh": "ChatGPT Go ($8/月)",
+      "labelEn": "ChatGPT Go ($8/mo)",
+      "usd": 8
+    },
+    {
+      "id": "chatgpt-plus",
+      "labelZh": "ChatGPT Plus ($20/月)",
+      "labelEn": "ChatGPT Plus ($20/mo)",
+      "usd": 20
+    },
+    {
+      "id": "chatgpt-pro",
+      "labelZh": "ChatGPT Pro ($200/月)",
+      "labelEn": "ChatGPT Pro ($200/mo)",
+      "usd": 200
+    },
+    {
+      "id": "gemini-pro",
+      "labelZh": "Google AI Pro ($19.99/月)",
+      "labelEn": "Google AI Pro ($19.99/mo)",
+      "usd": 19.99
+    },
+    {
+      "id": "gemini-ultra-5x",
+      "labelZh": "Google AI Ultra 5x ($99.99/月)",
+      "labelEn": "Google AI Ultra 5x ($99.99/mo)",
+      "usd": 99.99
+    },
+    {
+      "id": "gemini-ultra-20x",
+      "labelZh": "Google AI Ultra 20x ($199.99/月)",
+      "labelEn": "Google AI Ultra 20x ($199.99/mo)",
+      "usd": 199.99
+    }
+  ]
+}

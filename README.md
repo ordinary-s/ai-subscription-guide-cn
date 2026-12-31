@@ -13,6 +13,8 @@
 
 ## Scope & Transparency
 
+**24 pages** across 17 `zh-CN` and 7 `en` routes, including 4 interactive tool routes and both editorial standards pages.
+
 - **Official USD List Prices Only**: Benchmarks reference publicly listed USD tiers (e.g., ChatGPT Go `$8`/mo, Plus `$20`/mo, Pro `$200`/mo). Real-world local costs vary by FX rate, gift card spread, and card/channel fees — use the static calculators below to model your own numbers.
 - **Zero Account Data Collected**: All interactive tools run client-side in your browser with no backend storage or login required.
 - **No Affiliate Links in This Repo**: This repository indexes educational guides and pure client-side utilities hosted at `https://aisubguide.com/`.
@@ -30,7 +32,7 @@
 
 ---
 
-## Chinese Guides Directory / 中文指南目录 (`zh-CN`, 13)
+## Chinese Guides Directory / 中文指南与编辑标准 (`zh-CN`, 14)
 
 | Topic | Guide URL | Key Takeaways |
 | :--- | :--- | :--- |
@@ -47,10 +49,11 @@
 | ChatGPT Plus 续费失败与未支付账单处理 | [/guides/chatgpt-unpaid-invoice-renew/](https://aisubguide.com/guides/chatgpt-unpaid-invoice-renew/) | How to clear Unpaid Invoices across Stripe, Apple App Store, and Google Play before switching routes |
 | ChatGPT Go (`$8`) vs Plus (`$20`) vs Pro (`$200`) | [/guides/chatgpt-go-vs-plus-vs-pro/](https://aisubguide.com/guides/chatgpt-go-vs-plus-vs-pro/) | Workload-based tier comparison across light Q&A, solo dev, and concurrent Codex usage |
 | ChatGPT Plus vs Gemini Pro 对比选型 | [/guides/chatgpt-plus-vs-gemini-pro/](https://aisubguide.com/guides/chatgpt-plus-vs-gemini-pro/) | Side-by-side comparison of ChatGPT Plus (`$20`) and Google AI Pro (Gemini) by workflow and ecosystem |
+| 编辑标准与联盟披露 | [/about/](https://aisubguide.com/about/) | How we verify claims, calculate examples and disclose commercial relationships |
 
 ---
 
-## English Guides Directory (`en`, 5)
+## English Guides & Editorial Standards (`en`, 6)
 
 | Topic | Guide URL | Key Takeaways |
 | :--- | :--- | :--- |
@@ -59,6 +62,17 @@
 | ChatGPT Card Declined in China (2026) | [/en/chatgpt-card-declined-china/](https://aisubguide.com/en/chatgpt-card-declined-china/) | Stripe Radar 2-attempt rule, error triage, and reliable post-virtual-card alternatives |
 | WildCard Shutdown Alternatives (2026) | [/en/wildcard-alternatives-chatgpt-china/](https://aisubguide.com/en/wildcard-alternatives-chatgpt-china/) | Invoice checks, canceling legacy renewals, and safe migration options after WildCard shutdown |
 | Fix Gemini "This Account Isn't Eligible" (2026) | [/en/gemini-account-not-eligible/](https://aisubguide.com/en/gemini-account-not-eligible/) | Resolving account type, age, region, and Google One eligibility conflicts for Google AI Pro |
+| Editorial standards and disclosures | [/en/about/](https://aisubguide.com/en/about/) | Evidence, testing methods and editorial independence |
+
+---
+
+## Open Datasets (`CC-BY-4.0`, JSON & CSV)
+
+- [Monthly USD list prices (JSON)](https://aisubguide.com/data/ai-sub-pricing.json)
+- [Bilingual payment error matrix (JSON)](https://aisubguide.com/data/payment-error-matrix.json)
+- [Payment error matrix (CSV)](https://aisubguide.com/data/payment-error-matrix.csv)
+
+Credit AI Sub Guide and link to the dataset when reusing it. Trigger examples and recovery steps are JSON arrays in the CSV fields.
 
 ---
 
@@ -68,9 +82,3 @@
 - **RSS 2.0 Feed**: https://aisubguide.com/feed.xml
 - **Sitemap**: https://aisubguide.com/sitemap.xml
 - Each HTML guide also publishes a clean Markdown mirror (e.g., `https://aisubguide.com/index.md`, `https://aisubguide.com/en/index.md`).
-
----
-
-## Suggested Repository Setup
-
-Create a clean personal public GitHub repository (for example, `ai-subscription-guide-cn`), commit this file as `README.md`, and optionally add repository topics such as `chatgpt`, `gemini`, `openai-codex`, `subscription-guide`, and `troubleshooting`.
