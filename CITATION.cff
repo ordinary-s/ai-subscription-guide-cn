@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "AI Sub Guide Open Pricing & Payment Error Dataset"
+message: "If you use this dataset, SVG badge suite, or offline CLI in research, tooling, or documentation, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "AI Sub Guide Editorial"
+    website: "https://aisubguide.com/about/"
+abstract: "Independent bilingual (zh-CN / en) CC-BY-4.0 dataset of official monthly USD list prices for ChatGPT (Go / Plus / Pro) and Google AI (Gemini Pro / Ultra), an 8-rule payment/eligibility/SMS error troubleshooting matrix (JSON & CSV), embeddable USD SVG badges, and a zero-dependency Node.js offline diagnostic CLI."
+keywords:
+  - ai-subscriptions
+  - chatgpt-plus
+  - google-ai-pro
+  - gemini
+  - openai-codex
+  - stripe-errors
+  - open-dataset
+  - pricing
+  - cc-by-4.0
+license: CC-BY-4.0
+version: "2026.12.30"
+date-released: "2026-12-30"
+url: "https://aisubguide.com/"
+repository-code: "https://github.com/ordinary-s/ai-subscription-guide-cn"

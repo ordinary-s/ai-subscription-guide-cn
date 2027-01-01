@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "https://aisubguide.com/",
   "license": "CC-BY-4.0",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "rules": [
     {
       "id": "card-declined",
@@ -107,7 +107,7 @@
         "This account isn't eligible",
         "此账号不符合资格"
       ],
-      "matchPattern": "(?:isn't|not) eligible|ineligible|不符合.{0,8}资格|不具备.{0,6}资格",
+      "matchPattern": "(?:isn't|not) eligible|ineligible|limited ai benefits until you are over 18|gemini (?:isn't|is not) available for this account|不符合.{0,8}资格|不具备.{0,6}资格",
       "rootCauseZh": "Workspace 企业或教育账号、年龄未达标、旧 Google One 订阅或家庭组冲突都可能影响资格。也需排查地区信号。",
       "rootCauseEn": "Check account type, age, region, an existing Google One plan and family group membership.",
       "guideUrl": "https://aisubguide.com/guides/gemini-account-not-eligible/",

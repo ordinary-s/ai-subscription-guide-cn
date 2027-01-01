@@ -48,7 +48,22 @@ jobs:
           const prices = new Map(pricing.plans.map(p => [p.id, p.usd]));
           assert.equal(prices.size, pricing.plans.length);
           assert.ok(pricing.plans.every(p => Number.isFinite(p.usd) && p.usd > 0));
+          const escapeRegExp = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const lines = readme.split(/\r?\n/);
+          for (const plan of pricing.plans) {
+            const usdCell = new RegExp("^`?\\$" + escapeRegExp(plan.usd) + "(?![0-9.])`?$");
+            const planRow = lines.find(line => {
+              if (!line.startsWith("|")) return false;
+              const cols = line.split("|").map(c => c.trim());
+              return cols[1] === "`" + plan.id + "`" && usdCell.test(cols[3] || "");
+            });
+            assert.ok(planRow, `README missing exact plan price row for ${plan.id} ($${plan.usd})`);
+          }
           assert.ok(matrix.rules.length > 0);
+          for (const rule of matrix.rules) {
+            const ruleRow = lines.find(line => line.startsWith("|") && line.includes(rule.exactTriggers[0]) && line.includes(rule.guideUrl));
+            assert.ok(ruleRow, `README missing matrix row linking ${rule.exactTriggers[0]} -> ${rule.guideUrl} (${rule.id})`);
+          }
           const keys = "id,titleZh,titleEn,exactTriggers,rootCauseZh,rootCauseEn,guideUrl,stepsZh,license,updatedAt";
           const quote = v => '"' + (Array.isArray(v) ? JSON.stringify(v) : v).replaceAll('"', '""') + '"';
           const rows = matrix.rules.map(rule => {
