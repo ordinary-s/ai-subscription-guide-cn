@@ -76,6 +76,41 @@ Credit AI Sub Guide and link to the dataset when reusing it. Trigger examples an
 
 ---
 
+## 可嵌入官方价格 SVG 徽章 / Monthly USD badges
+
+[![ChatGPT and Google AI monthly list prices](https://aisubguide.com/badges/ai-sub-matrix-usd.svg)](https://aisubguide.com/tools/ai-sub-cost-calculator/)
+
+徽章与公开数据一起更新，显示最近核验的官方美元月价。引用原图可随站点发布更新，缓存可能延迟显示。请保留来源署名和链接（CC-BY-4.0）。
+
+复制任一行到 Markdown 文件。
+
+```markdown
+[![ChatGPT USD](https://aisubguide.com/badges/chatgpt-pricing-usd.svg)](https://aisubguide.com/tools/ai-sub-cost-calculator/)
+[![Google AI USD](https://aisubguide.com/badges/gemini-pricing-usd.svg)](https://aisubguide.com/tools/ai-sub-cost-calculator/)
+[![AI subscriptions USD](https://aisubguide.com/badges/ai-sub-matrix-usd.svg)](https://aisubguide.com/tools/ai-sub-cost-calculator/)
+```
+
+也可在 HTML 中嵌入。
+
+```html
+<a href="https://aisubguide.com/tools/ai-sub-cost-calculator/"><img src="https://aisubguide.com/badges/chatgpt-pricing-usd.svg" alt="ChatGPT USD"></a>
+<a href="https://aisubguide.com/tools/ai-sub-cost-calculator/"><img src="https://aisubguide.com/badges/gemini-pricing-usd.svg" alt="Google AI USD"></a>
+<a href="https://aisubguide.com/tools/ai-sub-cost-calculator/"><img src="https://aisubguide.com/badges/ai-sub-matrix-usd.svg" alt="AI subscriptions USD"></a>
+```
+
+## 零依赖终端 CLI / Offline CLI
+
+在仓库根目录用 Node.js 20 或更高版本运行。直接读取 `data/` 下的 JSON 文件，无需安装软件包。汇率仅用于人民币估算。诊断只需报错文字，请先移除账号、卡号等个人信息。
+
+```bash
+node bin/ai-sub-check.mjs pricing --json
+node bin/ai-sub-check.mjs pricing --plan chatgpt-plus --fx 7.25
+node bin/ai-sub-check.mjs diagnose "We are unable to authenticate your payment method" --json
+node bin/ai-sub-check.mjs diagnose "authentication_required" --data-dir ./data
+```
+
+---
+
 ## Machine-Readable Feeds & Mirrors
 
 - **`llms.txt`** (full index + `.md` mirror links): https://aisubguide.com/llms.txt

@@ -13,6 +13,7 @@
         "do_not_honor",
         "银行卡被拒付"
       ],
+      "matchPattern": "card(?: has been| was| is)?[ _-]declined|do_not_honor|(?:银行|信用|借记)?卡.{0,6}被拒|拒付",
       "rootCauseZh": "发卡行或支付风控拒绝了这笔交易。单凭拒付提示无法区分余额不足、跨境限制和风险拦截。",
       "rootCauseEn": "The issuer or payment processor declined the charge. The message alone cannot distinguish insufficient funds, cross-border limits or risk controls.",
       "guideUrl": "https://aisubguide.com/guides/chatgpt-card-declined-2026/",
@@ -31,6 +32,7 @@
         "authentication_required",
         "3DS 验证失败"
       ],
+      "matchPattern": "unable to authenticate (?:your |the )?payment method|authentication[_ ](?:failed|required)|3d(?:s| secure).{0,16}(?:失败|拦截|fail|required|验证)|无法验证.{0,4}(?:付款|支付)方式|无法对.{0,4}(?:付款|支付)方式进行身份验证",
       "rootCauseZh": "3DS 银行验证可能超时或被浏览器拦截。账单邮编、网络节点所在地区与卡号前缀（BIN）对应的发卡地区不一致时也可能触发额外检查。",
       "rootCauseEn": "The bank verification may have timed out or been blocked. Billing postcode, network region and card issuer region mismatches can trigger extra checks.",
       "guideUrl": "https://aisubguide.com/guides/chatgpt-card-declined-2026/",
@@ -49,6 +51,7 @@
         "Past due",
         "续费扣款失败"
       ],
+      "matchPattern": "unpaid[ _]invoice|past[ _]due|invoice.{0,10}unpaid|未(?:支)?付(?:款)?账单|账单.{0,6}(?:挂起|未付|逾期)|续费扣款失败",
       "rootCauseZh": "Stripe 网页账单、Apple 或 Google 订阅可能仍在等待补扣。续费失败后，旧订阅仍可能恢复扣款。",
       "rootCauseEn": "A web, Apple or Google subscription can still have a pending charge after renewal fails.",
       "guideUrl": "https://aisubguide.com/guides/chatgpt-unpaid-invoice-renew/",
@@ -68,6 +71,7 @@
         "Dupay",
         "野卡停服无法续费"
       ],
+      "matchPattern": "wildcard|野卡|onekey|dupay|虚拟卡.{0,6}(?:停服|关停|无法续费)",
       "rootCauseZh": "如果发卡方已停服或冻结卡片，原订阅无法从旧卡扣款。先核实卡片状态，再处理续费断档。",
       "rootCauseEn": "A frozen card or a provider shutdown can prevent the existing subscription from renewing.",
       "guideUrl": "https://aisubguide.com/guides/wildcard-shutdown-alternatives-2026/",
@@ -85,6 +89,7 @@
         "Couldn't complete your purchase",
         "无法验证您所在的国家/地区"
       ],
+      "matchPattern": "无法验证.{0,10}(?:国家|地区)|could(?:n't| not) complete your purchase|(?:play|verify).{0,30}country",
       "rootCauseZh": "实际所在地、Play 国家、付款资料或银行卡所属地区可能不一致，家庭组也可能限制改区。",
       "rootCauseEn": "Location, Play country, payments profile or card region may disagree. Family membership can also restrict country changes.",
       "guideUrl": "https://aisubguide.com/guides/google-play-country-error-gemini/",
@@ -102,6 +107,7 @@
         "This account isn't eligible",
         "此账号不符合资格"
       ],
+      "matchPattern": "(?:isn't|not) eligible|ineligible|不符合.{0,8}资格|不具备.{0,6}资格",
       "rootCauseZh": "Workspace 企业或教育账号、年龄未达标、旧 Google One 订阅或家庭组冲突都可能影响资格。也需排查地区信号。",
       "rootCauseEn": "Check account type, age, region, an existing Google One plan and family group membership.",
       "guideUrl": "https://aisubguide.com/guides/gemini-account-not-eligible/",
@@ -119,6 +125,7 @@
         "This phone number has already been used",
         "短信验证失败"
       ],
+      "matchPattern": "\\+86|短信.{0,6}(?:失败|收不到|受限)|收不到短信|(?:手机号|电话号码|号码).{0,6}(?:已被使用|已使用|不支持)|(?:phone number|sms).{0,40}(?:used|in use|unsupported|not supported|failed|invalid)|unsupported phone",
       "rootCauseZh": "当前验证流程可能不支持 +86 号段，或号码已被复用。共享虚拟号也可能无法通过验证。",
       "rootCauseEn": "The verification flow may reject a +86 number, a previously used number or a shared virtual number.",
       "guideUrl": "https://aisubguide.com/guides/codex-sms-troubleshooting/",
@@ -138,6 +145,7 @@
         "insufficient_quota",
         "容量不足"
       ],
+      "matchPattern": "\\b(?:429|403)\\b|too many requests|forbidden|rate[ _-]limit|insufficient_quota|at capacity|容量不足|配额(?:不足|耗尽)|请求过于频繁|地区拦截",
       "rootCauseZh": "429 常见于请求过密或配额已用尽。403 需核对账号权限、地区或出口 IP 限制。容量不足还可能与服务负载有关。",
       "rootCauseEn": "429 can indicate frequent requests or exhausted quota. For 403, check permissions, region and IP restrictions. Capacity errors may reflect service load.",
       "guideUrl": "https://aisubguide.com/guides/codex-sms-troubleshooting/",

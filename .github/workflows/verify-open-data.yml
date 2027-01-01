@@ -1,0 +1,82 @@
+name: Verify open data and badges
+
+on:
+  push:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate published files and exercise standalone CLI
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          import { execFileSync } from "node:child_process";
+
+          function clean(raw) {
+            assert.doesNotMatch(raw, /\/go\/|prodclub|goSlug|ctaZh|ctaEn/i);
+            return raw;
+          }
+          const read = file => clean(readFileSync(file, "utf8"));
+          const readme = read("README.md");
+          for (const [link] of readme.matchAll(/https?:\/\/[^\s<>"'`)]*/gi)) {
+            const url = new URL(link);
+            assert.equal(url.protocol, "https:");
+            assert.equal(url.hostname, "aisubguide.com");
+          }
+          read("bin/ai-sub-check.mjs");
+          const pricing = JSON.parse(read("data/ai-sub-pricing.json"));
+          const matrix = JSON.parse(read("data/payment-error-matrix.json"));
+          for (const data of [pricing, matrix]) {
+            assert.equal(data.schemaVersion, 1);
+            assert.equal(data.license, "CC-BY-4.0");
+            assert.equal(data.source, "https://aisubguide.com/");
+            assert.match(data.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
+          }
+          const prices = new Map(pricing.plans.map(p => [p.id, p.usd]));
+          assert.equal(prices.size, pricing.plans.length);
+          assert.ok(pricing.plans.every(p => Number.isFinite(p.usd) && p.usd > 0));
+          assert.ok(matrix.rules.length > 0);
+          const keys = "id,titleZh,titleEn,exactTriggers,rootCauseZh,rootCauseEn,guideUrl,stepsZh,license,updatedAt";
+          const quote = v => '"' + (Array.isArray(v) ? JSON.stringify(v) : v).replaceAll('"', '""') + '"';
+          const rows = matrix.rules.map(rule => {
+            assert.ok(rule.exactTriggers.length && rule.stepsZh.length === 3);
+            if ("matchPattern" in rule) {
+              assert.equal(typeof rule.matchPattern, "string");
+              assert.ok(rule.matchPattern.trim());
+              assert.doesNotThrow(() => new RegExp(rule.matchPattern, "i"));
+            }
+            assert.match(rule.guideUrl, /^https:\/\/aisubguide\.com\/guides\/[a-z0-9-]+\/$/);
+            const row = { ...rule, license: matrix.license, updatedAt: matrix.updatedAt };
+            return keys.split(",").map(k => quote(row[k])).join(",");
+          });
+          assert.equal(read("data/payment-error-matrix.csv").replaceAll("\r\n", "\n"), [keys, ...rows, ""].join("\n"));
+
+          const chat = ["chatgpt-go", "chatgpt-plus", "chatgpt-pro"];
+          const google = ["gemini-pro", "gemini-ultra-5x", "gemini-ultra-20x"];
+          for (const [name, ids] of [["chatgpt-pricing", chat], ["gemini-pricing", google], ["ai-sub-matrix", [...chat, ...google]]]) {
+            const svg = read("badges/" + name + "-usd.svg");
+            assert.ok(Buffer.byteLength(svg) < 8192 && svg.includes(pricing.updatedAt));
+            assert.match(svg, /^<svg\s[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*>[\s\S]+<\/svg>\s*$/);
+            assert.doesNotMatch(svg, /<script|\son[\w:-]*\s*=|href\s*=|url\(/i);
+            assert.deepEqual(svg.match(/\$\d+(?:\.\d+)?/g), ids.map(id => "$" + prices.get(id)));
+          }
+          const cli = (...args) => JSON.parse(clean(execFileSync(process.execPath,
+            ["bin/ai-sub-check.mjs", ...args, "--json"], { encoding: "utf8" })));
+          assert.deepEqual(cli("pricing").plans.map(p => p.usd), [...prices.values()]);
+          assert.equal(cli("diagnose", "We are unable to authenticate your payment method").id, "auth-failed");
+          assert.equal(cli("diagnose", "completely unknown billing error xyz").id, null);
+          assert.equal(cli("diagnose", "无法验证您的支付方式").id, "auth-failed");
+          NODE
